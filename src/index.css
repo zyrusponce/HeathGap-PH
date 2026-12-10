@@ -1,0 +1,251 @@
+@import 'leaflet/dist/leaflet.css';
+@import '@fontsource-variable/public-sans';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Public Sans Variable', 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --color-canvas: #f8fafc;
+  --color-soft: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  /* Brand tokens sampled from the HealthGap logo: deep teal + green. */
+  --color-brand: #18505f;
+  --color-brand-dark: #0f3944;
+  --color-brand-soft: #e8f1f2;
+  --color-teal: #2e7d46;
+  --color-teal-soft: #edf6ee;
+  --color-line: #cbd5e1;
+  --color-line-soft: #e2e8f0;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-success: #15803d;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-pop: 0 12px 32px -12px rgb(15 23 42 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background: #d6e7e9;
+    color: #0f172a;
+  }
+
+  :focus-visible {
+    outline: 2px solid #18505f;
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .data-table thead th {
+    @apply border-b border-line-soft bg-soft/70 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-body;
+  }
+
+  .data-table tbody td {
+    @apply border-b border-line-soft px-4 py-3 align-middle text-ink;
+  }
+
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .data-table tbody tr {
+    @apply transition-colors hover:bg-soft/60;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold text-ink;
+  }
+
+  .field-hint {
+    @apply mt-1.5 text-xs leading-5 text-body;
+  }
+
+  .field-control {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink shadow-none outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15 disabled:cursor-not-allowed disabled:bg-soft disabled:text-body;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-brand;
+  }
+
+  .metric-value {
+    @apply text-2xl font-semibold tracking-tight text-ink tabular-nums;
+  }
+}
+
+@layer utilities {
+  .animate-rise {
+    animation: rise 180ms ease-out both;
+  }
+
+  .animate-fade {
+    animation: fade 160ms ease-out both;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-fade {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Leaflet adjustments */
+.leaflet-container {
+  background: #e8eef5;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgb(255 255 255 / 0.9) !important;
+}
+
+.leaflet-control-zoom a {
+  color: #0f172a !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 12px 32px -14px rgb(15 23 42 / 0.28);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  line-height: 1.45;
+}
+
+.facility-marker {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.35);
+}
+
+.facility-marker--hospital {
+  border-radius: 4px;
+}
+
+.scenario-marker {
+  border-radius: 9999px;
+  border: 2px dashed #ffffff;
+  background: #2e7d46;
+  box-shadow: 0 0 0 3px rgb(46 125 70 / 0.3);
+  animation: marker-pulse 1.8s ease-out infinite;
+}
+
+@keyframes marker-pulse {
+      0% {
+      box-shadow: 0 0 0 2px rgb(46 125 70 / 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgb(46 125 70 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 2px rgb(46 125 70 / 0);
+    }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .report-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .report-sheet table {
+    break-inside: auto;
+  }
+
+  .report-sheet tr {
+    break-inside: avoid;
+  }
+}
